@@ -10,6 +10,67 @@ RANGOS_EMOJIS = [
     (0x1FA70, 0x1FAFF),  # Pictogramas extendidos (🪐, 🪄, 🫶...)
 ]
 
+# Diccionario de traducción rápida Español -> Inglés (sin tildes para normalizar)
+DICCIONARIO_ES_EN = {
+    "CARA": "FACE",
+    "SONRISA": "SMILE",
+    "RISA": "LAUGH",
+    "LLORAR": "CRY",
+    "CORAZON": "HEART",
+    "AMOR": "LOVE",
+    "BESO": "KISS",
+    "OJO": "EYE",
+    "MANO": "HAND",
+    "PERRO": "DOG",
+    "GATO": "CAT",
+    "OSO": "BEAR",
+    "LEON": "LION",
+    "MONO": "MONKEY",
+    "PAJARO": "BIRD",
+    "PEZ": "FISH",
+    "SOL": "SUN",
+    "LUNA": "MOON",
+    "ESTRELLA": "STAR",
+    "FUEGO": "FIRE",
+    "AGUA": "WATER",
+    "LLUVIA": "RAIN",
+    "ARBOL": "TREE",
+    "FLOR": "FLOWER",
+    "COMIDA": "FOOD",
+    "CAFE": "COFFEE",
+    "CERVEZA": "BEER",
+    "VINO": "WINE",
+    "MANZANA": "APPLE",
+    "PASTEL": "CAKE",
+    "COCHE": "CAR",
+    "AVION": "AIRPLANE",
+    "COHETE": "ROCKET",
+    "TREN": "TRAIN",
+    "BICICLETA": "BICYCLE",
+    "CASA": "HOUSE",
+    "MUSICA": "MUSIC",
+    "LIBRO": "BOOK",
+    "RELOJ": "CLOCK",
+    "TELEFONO": "PHONE",
+    "ORDENADOR": "COMPUTER",
+    "DINERO": "MONEY",
+    "FIESTA": "PARTY",
+    "REGALO": "GIFT",
+    "FANTASMA": "GHOST",
+    "ROBOT": "ROBOT",
+    "CALAVERA": "SKULL",
+    "RAYO": "ZAP",
+    "MUNDO": "GLOBE",
+    "TIERRA": "EARTH",
+    "BANDERA": "FLAG",
+}
+
+
+def quitar_tildes(texto):
+    # Descompone caracteres con tilde y elimina las marcas diacríticas
+    normalizado = unicodedata.normalize("NFD", texto)
+    return "".join(c for c in normalizado if unicodedata.category(c) != "Mn")
+
 
 def analizar_caracter(caracter):
     codigo = ord(caracter)
@@ -38,31 +99,39 @@ def analizar_caracter(caracter):
 
 
 def buscar_emojis(palabra_clave):
-    termino = palabra_clave.strip().upper()
-    if not termino:
+    entrada_limpia = quitar_tildes(palabra_clave.strip().upper())
+    if not entrada_limpia:
         print("Error: Escribe una palabra para buscar.")
         return
 
+    # Traduce si está en el diccionario; si no, usa la palabra tal cual (en inglés)
+    termino_en = DICCIONARIO_ES_EN.get(entrada_limpia, entrada_limpia)
+
+    if termino_en != entrada_limpia:
+        print(f"Buscando '{entrada_limpia}' (traducido como '{termino_en}')...")
+
     resultados = []
-    # Recorremos los rangos oficiales buscando coincidencias en el nombre
     for inicio, fin in RANGOS_EMOJIS:
         for codigo in range(inicio, fin + 1):
             caracter = chr(codigo)
             try:
                 nombre = unicodedata.name(caracter)
-                if termino in nombre:
+                if termino_en in nombre:
                     resultados.append((caracter, codigo, nombre))
             except ValueError:
-                continue  # Ignora puntos de código aún no asignados
+                continue
 
     if resultados:
-        print(f"\nSe encontraron {len(resultados)} coincidencias para '{termino}':")
+        print(
+            f"Se encontraron {len(resultados)} coincidencias para"
+            f" '{termino_en}':"
+        )
         for char, cod, nom in resultados:
             print(f"  {char}  |  Decimal: {cod:<7} |  Nombre: {nom}")
     else:
         print(
-            f"\nNo se encontraron emojis con '{termino}'. Prueba con otra"
-            " palabra en inglés (ej. CAT, HEART, STAR, FIRE, FACE)."
+            f"No se encontraron emojis con '{termino_en}'. Prueba con otra"
+            " palabra en español o inglés."
         )
 
 
@@ -71,7 +140,7 @@ def explorador_unicode():
         print("\n=== Explorador Unicode y Emojis ===")
         print("1. Analizar carácter o emoji")
         print("2. Convertir número a carácter o emoji")
-        print("3. Buscar emojis por nombre (en inglés)")
+        print("3. Buscar emojis (Español o Inglés)")
         print("4. Salir")
 
         opcion = input("Elige una opción (1-4): ").strip()
@@ -105,7 +174,7 @@ def explorador_unicode():
 
         elif opcion == "3":
             busqueda = input(
-                "Escribe palabras clave en inglés (ej. DOG, ROCKET, SUN): "
+                "Escribe una palabra (ej. corazón, fuego, perro, star): "
             )
             buscar_emojis(busqueda)
 
