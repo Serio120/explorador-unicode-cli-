@@ -12,3 +12,14 @@ Novedades clave en este código
 • Detección de emojis compuestos: Algunos emojis (como familias, profesiones o banderas, por ejemplo 🇪🇸 o 👨‍💻) no son un único carácter, sino la unión de dos o más puntos de código unidos por un conector invisible (Zero Width Joiner). El bucle for char in texto los desglosa uno a uno para que veas cómo se construyen.
 • Nombres oficiales (unicodedata): Al introducir 🚀, el programa te dirá que su nombre oficial es ROCKET y su código decimal es 128640 (U+1F680).
 • Soporte hexadecimal directo: En la opción 2 ahora puedes escribir tanto 128640 como 0x1F680 gracias a int(entrada, 0).
+
+- Tercera Vesion:
+*****************************************
+ 
+• Buscador de emojis y símbolos por palabra clave integrado. No requiere instalar ninguna librería externa: utiliza la base de datos interna unicodedata de Python para escanear los bloques oficiales de emojis y pictogramas.
+
+Cómo funciona el buscador
+
+• Búsqueda instantánea: En lugar de recorrer los más de 1,1 millones de espacios de Unicode, RANGOS_EMOJIS apunta directamente a los bloques oficiales donde residen los emoticonos y pictogramas. La búsqueda tarda apenas unas milésimas de segundo.
+• Nomenclatura oficial: Como los nombres estándar del Consorcio Unicode están definidos en inglés, al escribir palabras como CAT, HEART, COFFEE o STAR te listará todas las variantes disponibles junto a su código decimal listo para usar en la opción 2 o en chr().
+
