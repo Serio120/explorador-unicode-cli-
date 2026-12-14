@@ -60,6 +60,8 @@ DICCIONARIO_ES_EN = {
     "DEPORTE": "SOCCER",
 }
 ```
+## Notas 
+> Desarrollo de esta aplicación en: https://www.online-python.com/
 
 ## 📄 Licencia
 
