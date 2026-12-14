@@ -32,3 +32,13 @@ Cómo funciona la mejora
 
 • Normalización sin tildes (quitar_tildes): Aprovecha el propio módulo unicodedata (NFD) para separar las letras de sus tildes. Así, tanto si escribes corazón como corazon o CORAZÓN, el programa lo convertirá en CORAZON y lo encontrará sin problemas en el diccionario.
 • Fácil de ampliar: Si echas en falta alguna palabra frecuente, solo tienes que añadir una línea más dentro de DICCIONARIO_ES_EN siguiendo el formato "PALABRA_ESPAÑOL": "PALABRA_INGLES",
+
+- Quinta Version:
+*****************************************
+ 
+ • Análisis de caracteres/emojis, detección de atajos de Windows, conversión de números a símbolos y el buscador bilingüe capaz de buscar múltiples términos a la vez (como "tiempo" o "clima").
+
+Detalles añadidos en esta versión cinco
+
+• Rango técnico incluido (0x2300 - 0x23FF): Añadí este bloque porque emojis clásicos como el reloj de pulsera (⌚) o el reloj de arena (⌛) viven ahí en lugar de en los bloques modernos.
+• Control de duplicados (vistos = set()): Garantiza que si un emoji contiene dos palabras de tu lista (por ejemplo, SUN y CLOUD en SUN BEHIND CLOUD), solo aparezca una vez en pantalla.
