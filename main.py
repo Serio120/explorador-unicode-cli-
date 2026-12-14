@@ -2,6 +2,7 @@ import unicodedata
 
 # Bloques principales de Unicode donde viven los emojis y pictogramas
 RANGOS_EMOJIS = [
+    (0x2300, 0x23FF),  # Símbolos técnicos (incluye ⌚, ⌛, ⏰, ⏱...)
     (0x2600, 0x27BF),  # Símbolos varios y Dingbats (☀, ✂, ❤, ✨...)
     (0x1F300, 0x1F5FF),  # Símbolos varios y pictogramas (🌍, 🍕, 🎉, 🚀...)
     (0x1F600, 0x1F64F),  # Emoticonos y caras (😀, 😂, 😍, 😭...)
@@ -10,17 +11,30 @@ RANGOS_EMOJIS = [
     (0x1FA70, 0x1FAFF),  # Pictogramas extendidos (🪐, 🪄, 🫶...)
 ]
 
-# Diccionario de traducción rápida Español -> Inglés (sin tildes para normalizar)
+# Diccionario Español -> Inglés (admite una palabra o una lista de palabras)
 DICCIONARIO_ES_EN = {
+    # Tiempo y clima
+    "TIEMPO": ["CLOCK", "WATCH", "HOURGLASS", "TIMER", "STOPWATCH"],
+    "RELOJ": ["CLOCK", "WATCH", "HOURGLASS"],
+    "CLIMA": ["SUN", "CLOUD", "RAIN", "SNOW", "STORM", "WIND", "THERMOMETER"],
+    "SOL": "SUN",
+    "LUNA": "MOON",
+    "ESTRELLA": "STAR",
+    "FUEGO": "FIRE",
+    "AGUA": ["WATER", "DROPLET", "WAVE"],
+    "LLUVIA": "RAIN",
+    "RAYO": "ZAP",
+    # Emociones y personas
     "CARA": "FACE",
     "SONRISA": "SMILE",
-    "RISA": "LAUGH",
-    "LLORAR": "CRY",
+    "RISA": ["LAUGH", "JOY", "TEARS"],
+    "LLORAR": ["CRY", "SOB"],
     "CORAZON": "HEART",
-    "AMOR": "LOVE",
+    "AMOR": ["LOVE", "HEART"],
     "BESO": "KISS",
     "OJO": "EYE",
     "MANO": "HAND",
+    # Animales y naturaleza
     "PERRO": "DOG",
     "GATO": "CAT",
     "OSO": "BEAR",
@@ -28,51 +42,46 @@ DICCIONARIO_ES_EN = {
     "MONO": "MONKEY",
     "PAJARO": "BIRD",
     "PEZ": "FISH",
-    "SOL": "SUN",
-    "LUNA": "MOON",
-    "ESTRELLA": "STAR",
-    "FUEGO": "FIRE",
-    "AGUA": "WATER",
-    "LLUVIA": "RAIN",
     "ARBOL": "TREE",
-    "FLOR": "FLOWER",
-    "COMIDA": "FOOD",
+    "FLOR": ["FLOWER", "BLOSSOM", "ROSE"],
+    # Comida y bebida
+    "COMIDA": ["FOOD", "PIZZA", "BURGER", "TACO", "BREAD"],
     "CAFE": "COFFEE",
     "CERVEZA": "BEER",
     "VINO": "WINE",
     "MANZANA": "APPLE",
     "PASTEL": "CAKE",
-    "COCHE": "CAR",
+    # Transporte y objetos
+    "COCHE": ["CAR", "AUTOMOBILE"],
     "AVION": "AIRPLANE",
     "COHETE": "ROCKET",
     "TREN": "TRAIN",
     "BICICLETA": "BICYCLE",
     "CASA": "HOUSE",
-    "MUSICA": "MUSIC",
+    "MUSICA": ["MUSIC", "NOTE", "GUITAR"],
     "LIBRO": "BOOK",
-    "RELOJ": "CLOCK",
-    "TELEFONO": "PHONE",
-    "ORDENADOR": "COMPUTER",
-    "DINERO": "MONEY",
-    "FIESTA": "PARTY",
+    "TELEFONO": ["PHONE", "MOBILE"],
+    "ORDENADOR": ["COMPUTER", "LAPTOP"],
+    "DINERO": ["MONEY", "DOLLAR", "EURO", "COIN"],
+    "FIESTA": ["PARTY", "CONFETTI", "BALLOON"],
     "REGALO": "GIFT",
     "FANTASMA": "GHOST",
     "ROBOT": "ROBOT",
     "CALAVERA": "SKULL",
-    "RAYO": "ZAP",
-    "MUNDO": "GLOBE",
-    "TIERRA": "EARTH",
+    "MUNDO": ["GLOBE", "EARTH"],
+    "TIERRA": ["EARTH", "GLOBE"],
     "BANDERA": "FLAG",
 }
 
 
 def quitar_tildes(texto):
-    # Descompone caracteres con tilde y elimina las marcas diacríticas
+    """Elimina tildes y diéresis para facilitar la búsqueda."""
     normalizado = unicodedata.normalize("NFD", texto)
     return "".join(c for c in normalizado if unicodedata.category(c) != "Mn")
 
 
 def analizar_caracter(caracter):
+    """Muestra detalles Unicode, código decimal/hex y atajo de Windows."""
     codigo = ord(caracter)
     hex_code = hex(codigo)[2:].upper().zfill(4)
 
@@ -99,43 +108,50 @@ def analizar_caracter(caracter):
 
 
 def buscar_emojis(palabra_clave):
+    """Busca emojis por palabra clave en español o inglés."""
     entrada_limpia = quitar_tildes(palabra_clave.strip().upper())
     if not entrada_limpia:
         print("Error: Escribe una palabra para buscar.")
         return
 
-    # Traduce si está en el diccionario; si no, usa la palabra tal cual (en inglés)
-    termino_en = DICCIONARIO_ES_EN.get(entrada_limpia, entrada_limpia)
+    traduccion = DICCIONARIO_ES_EN.get(entrada_limpia, entrada_limpia)
+    terminos_en = traduccion if isinstance(traduccion, list) else [traduccion]
 
-    if termino_en != entrada_limpia:
-        print(f"Buscando '{entrada_limpia}' (traducido como '{termino_en}')...")
+    if terminos_en != [entrada_limpia]:
+        print(
+            f"Buscando '{entrada_limpia}' (términos Unicode:"
+            f" {', '.join(terminos_en)})..."
+        )
 
     resultados = []
+    vistos = set()  # Evita duplicados si un emoji coincide con varias palabras
+
     for inicio, fin in RANGOS_EMOJIS:
         for codigo in range(inicio, fin + 1):
+            if codigo in vistos:
+                continue
             caracter = chr(codigo)
             try:
                 nombre = unicodedata.name(caracter)
-                if termino_en in nombre:
+                if any(termino in nombre for termino in terminos_en):
                     resultados.append((caracter, codigo, nombre))
+                    vistos.add(codigo)
             except ValueError:
                 continue
 
     if resultados:
-        print(
-            f"Se encontraron {len(resultados)} coincidencias para"
-            f" '{termino_en}':"
-        )
+        print(f"Se encontraron {len(resultados)} coincidencias:")
         for char, cod, nom in resultados:
             print(f"  {char}  |  Decimal: {cod:<7} |  Nombre: {nom}")
     else:
         print(
-            f"No se encontraron emojis con '{termino_en}'. Prueba con otra"
-            " palabra en español o inglés."
+            f"No se encontraron emojis para '{entrada_limpia}'. Prueba con"
+            " otra palabra en español o inglés."
         )
 
 
 def explorador_unicode():
+    """Menú principal interactivo."""
     while True:
         print("\n=== Explorador Unicode y Emojis ===")
         print("1. Analizar carácter o emoji")
@@ -174,7 +190,7 @@ def explorador_unicode():
 
         elif opcion == "3":
             busqueda = input(
-                "Escribe una palabra (ej. corazón, fuego, perro, star): "
+                "Escribe una palabra (ej. tiempo, clima, corazón, perro): "
             )
             buscar_emojis(busqueda)
 
