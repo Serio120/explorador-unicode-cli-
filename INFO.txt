@@ -1,0 +1,8 @@
+- Primera Vesion:
+*****************************************
+
+Cómo funciona
+
+• De carácter a número (ord): Comprueba primero con len(caracter) == 1 que solo hayas escrito un símbolo para evitar errores de ejecución, y muestra tanto el valor decimal (como el 233 para la 'é') como su equivalente hexadecimal (0xe9).
+• De número a carácter (chr): Utiliza un bloque try...except ValueError para capturar dos posibles fallos: que escribas texto en lugar de números, o que introduzcas un número fuera del rango oficial de Unicode (0 a 1.114.111).
+
