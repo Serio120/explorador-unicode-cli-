@@ -1,11 +1,11 @@
-- Primera Vesion:
+- Primera Version:
 *****************************************
 Cómo funciona
 
 • De carácter a número (ord): Comprueba primero con len(caracter) == 1 que solo hayas escrito un símbolo para evitar errores de ejecución, y muestra tanto el valor decimal (como el 233 para la 'é') como su equivalente hexadecimal (0xe9).
 • De número a carácter (chr): Utiliza un bloque try...except ValueError para capturar dos posibles fallos: que escribas texto en lugar de números, o que introduzcas un número fuera del rango oficial de Unicode (0 a 1.114.111).
 
-- Segunda Vesion:
+- Segunda Version:
 *****************************************
 Novedades clave en este código
 
@@ -13,7 +13,7 @@ Novedades clave en este código
 • Nombres oficiales (unicodedata): Al introducir 🚀, el programa te dirá que su nombre oficial es ROCKET y su código decimal es 128640 (U+1F680).
 • Soporte hexadecimal directo: En la opción 2 ahora puedes escribir tanto 128640 como 0x1F680 gracias a int(entrada, 0).
 
-- Tercera Vesion:
+- Tercera Version:
 *****************************************
  
 • Buscador de emojis y símbolos por palabra clave integrado. No requiere instalar ninguna librería externa: utiliza la base de datos interna unicodedata de Python para escanear los bloques oficiales de emojis y pictogramas.
