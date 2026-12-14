@@ -1,8 +1,14 @@
 - Primera Vesion:
 *****************************************
-
 Cómo funciona
 
 • De carácter a número (ord): Comprueba primero con len(caracter) == 1 que solo hayas escrito un símbolo para evitar errores de ejecución, y muestra tanto el valor decimal (como el 233 para la 'é') como su equivalente hexadecimal (0xe9).
 • De número a carácter (chr): Utiliza un bloque try...except ValueError para capturar dos posibles fallos: que escribas texto en lugar de números, o que introduzcas un número fuera del rango oficial de Unicode (0 a 1.114.111).
 
+- Segunda Vesion:
+*****************************************
+Novedades clave en este código
+
+• Detección de emojis compuestos: Algunos emojis (como familias, profesiones o banderas, por ejemplo 🇪🇸 o 👨‍💻) no son un único carácter, sino la unión de dos o más puntos de código unidos por un conector invisible (Zero Width Joiner). El bucle for char in texto los desglosa uno a uno para que veas cómo se construyen.
+• Nombres oficiales (unicodedata): Al introducir 🚀, el programa te dirá que su nombre oficial es ROCKET y su código decimal es 128640 (U+1F680).
+• Soporte hexadecimal directo: En la opción 2 ahora puedes escribir tanto 128640 como 0x1F680 gracias a int(entrada, 0).
