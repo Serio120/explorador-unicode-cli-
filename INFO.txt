@@ -23,3 +23,12 @@ Cómo funciona el buscador
 • Búsqueda instantánea: En lugar de recorrer los más de 1,1 millones de espacios de Unicode, RANGOS_EMOJIS apunta directamente a los bloques oficiales donde residen los emoticonos y pictogramas. La búsqueda tarda apenas unas milésimas de segundo.
 • Nomenclatura oficial: Como los nombres estándar del Consorcio Unicode están definidos en inglés, al escribir palabras como CAT, HEART, COFFEE o STAR te listará todas las variantes disponibles junto a su código decimal listo para usar en la opción 2 o en chr().
 
+- Cuarta Version:
+*****************************************
+
+• Diccionario traductor Español -> Inglés integrado en el buscador.
+
+Cómo funciona la mejora
+
+• Normalización sin tildes (quitar_tildes): Aprovecha el propio módulo unicodedata (NFD) para separar las letras de sus tildes. Así, tanto si escribes corazón como corazon o CORAZÓN, el programa lo convertirá en CORAZON y lo encontrará sin problemas en el diccionario.
+• Fácil de ampliar: Si echas en falta alguna palabra frecuente, solo tienes que añadir una línea más dentro de DICCIONARIO_ES_EN siguiendo el formato "PALABRA_ESPAÑOL": "PALABRA_INGLES",
