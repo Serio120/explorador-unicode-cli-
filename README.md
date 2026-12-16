@@ -63,7 +63,7 @@ DICCIONARIO_ES_EN = {
 ## Notas 
 > Desarrollo de esta aplicación en: https://www.online-python.com/
 >
-> Ayuda con I.A
+> Pregunta: 
 > https://share.google/aimode/75y1rxKnHjkplhEtN
 
 
